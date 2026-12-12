@@ -5,7 +5,7 @@ CACHE_DIR="$HOME/.cache/qwen38/sglang"
 
 # Patch chat template for Claude Code (effort levels + tool_reference blocks)
 PATCHED_TEMPLATE="$CACHE_DIR/chat_template_patched.jinja"
-bash "$(dirname "$0")/patch_chat_template.sh" \
+bash "$(dirname "$0")/patch_qwen38_chat_template.sh" \
   "$MODEL_ROOT/RadixArk/Qwen3.8-27B-NVFP4/chat_template.jinja" \
   "$PATCHED_TEMPLATE"
 
@@ -27,7 +27,7 @@ docker run -d --name qwen38-sglang \
     --trust-remote-code \
     --model-path /models/RadixArk/Qwen3.8-27B-NVFP4 \
     --chat-template /cache/chat_template_patched.jinja \
-    --served-model-name qwen3.8-27b \
+    --served-model-name qwen-local \
     --tp-size 1 \
     --host 0.0.0.0 --port 8000 \
     --context-length 262144 \

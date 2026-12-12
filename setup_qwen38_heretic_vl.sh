@@ -9,7 +9,7 @@
 #   2. symlinks the read-only NVFP4 text weights/tokenizer into the overlay
 #   3. writes a patched config.json and model.safetensors.index.json
 #
-# Usage: ./setup_heretic_vl.sh
+# Usage: ./setup_qwen38_heretic_vl.sh
 
 set -euo pipefail
 

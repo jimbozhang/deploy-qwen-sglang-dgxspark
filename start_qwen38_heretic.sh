@@ -2,7 +2,7 @@
 # Start sglang with the DavidAU Heretic uncensored NVFP4 model, with vision.
 # Original model by DavidAU, NVFP4 quantization by Solstice-AI.
 # The vision tower is grafted from the original BF16 checkpoint into an
-# overlay under models/ (see setup_heretic_vl.sh); ~/pretrained stays read-only.
+# overlay under models/ (see setup_qwen38_heretic_vl.sh); ~/pretrained stays read-only.
 # No DFlash2 speculative decoding.
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -22,7 +22,7 @@ fi
 if [ ! -d "$OVERLAY_DIR" ]; then
   echo "Error: Vision overlay not found: $OVERLAY_DIR"
   echo "Build it first (downloads nothing, reads ~/pretrained):"
-  echo "  ./setup_heretic_vl.sh"
+  echo "  ./setup_qwen38_heretic_vl.sh"
   exit 1
 fi
 
@@ -33,7 +33,7 @@ if [ ! -f "$SOURCE_TEMPLATE" ]; then
   echo "Warning: No chat_template.jinja found, using Solstice-AI template"
   SOURCE_TEMPLATE="$MODEL_DIR/chat_template.jinja"
 fi
-bash "$SCRIPT_DIR/patch_chat_template.sh" "$SOURCE_TEMPLATE" "$PATCHED_TEMPLATE"
+bash "$SCRIPT_DIR/patch_qwen38_chat_template.sh" "$SOURCE_TEMPLATE" "$PATCHED_TEMPLATE"
 
 docker run -d --name qwen38-sglang \
   --gpus all --ipc=host --shm-size=16g \
@@ -54,7 +54,7 @@ docker run -d --name qwen38-sglang \
     --trust-remote-code \
     --model-path /overlay \
     --chat-template "/cache/chat_template_patched_heretic.jinja" \
-    --served-model-name qwen3.8-27b \
+    --served-model-name qwen-local \
     --tp-size 1 \
     --host 0.0.0.0 --port 8000 \
     --context-length 262144 \
