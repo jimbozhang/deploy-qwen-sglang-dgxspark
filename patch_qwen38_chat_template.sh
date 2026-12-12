@@ -8,7 +8,7 @@
 #    schemas are already rendered in the <tools> block, so dropping the
 #    reference is safe.
 #
-# Usage: patch_chat_template.sh <source_template> <destination_template>
+# Usage: patch_qwen38_chat_template.sh <source_template> <destination_template>
 
 set -e
 
